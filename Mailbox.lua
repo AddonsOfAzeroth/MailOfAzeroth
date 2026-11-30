@@ -92,6 +92,7 @@ end
 function M:Build()
 	local f = CreateFrame("Frame", "MailOfAzerothPanel", UIParent, "BackdropTemplate")
 	S:Backdrop(f, 0.95)
+	S:Scaled(f) -- the UI scale; it stays hung on the mailbox
 	f:SetWidth(W)
 	f:SetFrameStrata("HIGH")
 	f:Hide()

@@ -17,6 +17,7 @@ local accountDefaults = {
 	language = "auto",
 	font = "roboto",
 	fontOutline = false,
+	uiScale = 1, -- own UI scale, used when Casters of Azeroth is not loaded
 	alts = {},          -- ["Name-Realm"] = { class, faction, realm, level, profs = { [skillLine] = rank }, bank = bool }
 	rules = {},         -- [itemID] = "Name-Realm": always send this item there (or "keep")
 	showPanel = true,   -- the panel next to the mailbox (minimap button toggles it)
