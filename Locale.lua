@@ -21,6 +21,9 @@ MoA.L = setmetatable({}, {
 for k, v in pairs({
 	-- slash
 	["This character is now your bank alt."] = "Dit karakter is nu je bank-alt.",
+	["UI scale (all Addons of Azeroth)"] = "UI-schaal (alle Addons of Azeroth)",
+	["Like ElvUI's UI scale: every window and bar of our add-ons follows it."] = "Zoals de UI-schaal van ElvUI: elk venster en elke balk van onze add-ons volgt ze.",
+	["Set in Casters of Azeroth (General)"] = "In te stellen in Casters of Azeroth (Algemeen)",
 	["This character is no longer your bank alt."] = "Dit karakter is niet langer je bank-alt.",
 	["bank alt"] = "bank-alt",
 	["/moa: settings. /moa bank: this character is (not) your bank alt. /moa alts: your characters."] = "/moa: instellingen. /moa bank: dit karakter is (niet) je bank-alt. /moa alts: je karakters.",
