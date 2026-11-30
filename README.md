@@ -10,6 +10,8 @@ Send reagents to your character with the matching profession, and trade goods no
 
 Rules: a reagent goes to the character with the highest skill in a profession that uses it, unless you have that profession yourself. A stack that sells for less than its postage (30 copper per item) stays in your bags; turn this off in the settings. Right-click an item in the panel to keep it from now on. Only your characters on the same realm and faction are offered.
 
+UI scale: follows the one UI scale of all Addons of Azeroth, like ElvUI's: the slider "UI scale (all Addons of Azeroth)" in Casters of Azeroth (General, 60%-150%); without Casters, the same choice on Mail's own settings page. Windows stay where they are when the scale changes.
+
 ## Commands
 
 - `/moa`: settings
