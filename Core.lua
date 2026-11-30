@@ -25,6 +25,7 @@ local accountDefaults = {
 		profession = true, -- to the alt with the matching profession
 		bank = true,       -- trade goods nobody needs to the bank alt
 	},
+	skipCheap = true,   -- leave stacks out that sell for less than their postage
 }
 
 local charDefaults = {

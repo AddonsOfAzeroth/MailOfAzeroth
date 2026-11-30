@@ -39,6 +39,9 @@ for k, v in pairs({
 	["other realm"] = "andere realm",
 	["other faction"] = "andere factie",
 	["you"] = "jij",
+	["Stacks worth less than the postage stay in your bags: %d."] = "Stapels die minder opbrengen dan de verzendkost blijven in je tassen: %d.",
+	["Skip stacks worth less than the postage"] = "Stapels overslaan die minder waard zijn dan de verzendkost",
+	["Postage is 30 copper per item. A stack that sells for less stays in your bags. Your own item rules still send it."] = "Verzenden kost 30 koper per item. Een stapel die bij de handelaar minder opbrengt, blijft in je tassen. Je eigen item-regels sturen hem toch.",
 	["Log in your other characters once, so Mail of Azeroth knows their professions."] = "Log je andere karakters één keer in, zodat Mail of Azeroth hun beroepen kent.",
 	["Attach, then Send: one mail per two clicks."] = "Bijvoegen, dan Versturen: één mail per twee klikken.",
 	-- settings

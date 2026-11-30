@@ -35,6 +35,31 @@ local function info(itemID)
 	end
 end
 
+-- Postage: every attached item costs 30 copper.
+local POSTAGE = 30
+R.POSTAGE = POSTAGE
+
+-- what a stack sells for at a vendor, in copper; nil while the game does not know yet
+local function vendorValue(itemID, count)
+	local getInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+	if not getInfo then return end
+	local price = select(11, getInfo(itemID))
+	price = Safe(price, nil)
+	if type(price) ~= "number" then
+		if C_Item and C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(itemID) end
+		return
+	end
+	return price * (count or 1)
+end
+R.VendorValue = vendorValue
+
+-- true when a stack sells for less than its postage. Items a vendor won't buy
+-- (price 0) and items the game doesn't know yet are never called cheap.
+function R:TooCheap(itemID, count)
+	local v = vendorValue(itemID, count)
+	return v ~= nil and v > 0 and v < POSTAGE
+end
+
 local function bestFor(lines, alts)
 	local best, bestRank
 	for key, a in pairs(alts) do
@@ -82,13 +107,15 @@ end
 
 local BAGS = { 0, 1, 2, 3, 4, 5 }
 
--- what to send from your bags now: { [key] = { items = { {bag, slot, id, count, icon} }, stacks = n } }
+-- what to send from your bags now: { [key] = { items = { {bag, slot, id, count, icon} }, stacks = n } },
+-- and how many stacks stay because they sell for less than their postage
+-- (your own rule for an item always wins)
 function R:Plan()
-	local plan = {}
+	local plan, cheap = {}, 0
 	local me = MoA.Me()
 	local mine = MoA.db.alts[me] or {}
 	local alts = MoA.Alts:Reachable()
-	if not next(alts) or not (C_Container and C_Container.GetContainerNumSlots) then return plan end
+	if not next(alts) or not (C_Container and C_Container.GetContainerNumSlots) then return plan, cheap end
 	for _, bag in ipairs(BAGS) do
 		local n = C_Container.GetContainerNumSlots(bag) or 0
 		for slot = 1, n do
@@ -96,9 +123,13 @@ function R:Plan()
 			local id = it and Safe(it.itemID, nil)
 			if id and not Safe(it.isBound, false) then
 				local key, why = self:Target(id, alts, mine)
+				local count = Safe(it.stackCount, 1) or 1
+				if key and why ~= "rule" and MoA.db.skipCheap and self:TooCheap(id, count) then
+					key, cheap = nil, cheap + 1
+				end
 				if key then
 					local p = plan[key] or { items = {}, stacks = 0 }
-					p.items[#p.items + 1] = { bag = bag, slot = slot, id = id, count = Safe(it.stackCount, 1) or 1,
+					p.items[#p.items + 1] = { bag = bag, slot = slot, id = id, count = count,
 						icon = it.iconFileID, why = why }
 					p.stacks = p.stacks + 1
 					plan[key] = p
@@ -106,5 +137,5 @@ function R:Plan()
 			end
 		end
 	end
-	return plan
+	return plan, cheap
 end

@@ -12,7 +12,7 @@ local M = MoA:NewModule("Mailbox")
 local W, ROW_H, PAD, MAX_ROWS, ICONS = 300, 44, 8, 6, 8
 local MAX_ATTACH = ATTACHMENTS_MAX_SEND or 12
 
-local plan, order = {}, {}
+local plan, order, cheap = {}, {}, 0
 local pending -- { key = "Name-Realm", name = "Name" } once attached, until sent
 
 local function sendFrameOpen()
@@ -124,7 +124,7 @@ function M:Build()
 	for i = 1, MAX_ROWS do
 		local r = CreateFrame("Frame", nil, f)
 		r:SetSize(W - PAD * 2, ROW_H)
-		r:SetPoint("TOPLEFT", PAD, -40 - (i - 1) * (ROW_H + 2))
+		r:SetPoint("TOPLEFT", f.note, "BOTTOMLEFT", 0, -6 - (i - 1) * (ROW_H + 2))
 		r.name = S:Font(r, 12)
 		r.name:SetPoint("TOPLEFT", 0, -2)
 		r.why = S:Font(r, 10)
@@ -194,23 +194,25 @@ function M:Render()
 		local known = 0
 		for key in pairs(MoA.db.alts) do if key ~= MoA.Me() then known = known + 1 end end
 		if next(MoA.Alts:Reachable()) then
-			f.note:SetText(L["Nothing to send."])
+			f.note:SetText(L["Nothing to send."] .. (cheap > 0 and (" " .. L["Stacks worth less than the postage stay in your bags: %d."]:format(cheap)) or ""))
 		elseif known > 0 then
 			f.note:SetText(L["Your other characters are on another realm or faction: mail can't reach them from here."])
 		else
 			f.note:SetText(L["Log in your other characters once, so Mail of Azeroth knows their professions."])
 		end
 	else
-		f.note:SetText(L["Attach, then Send: one mail per two clicks."])
+		f.note:SetText(L["Attach, then Send: one mail per two clicks."]
+			.. (cheap > 0 and ("\n" .. L["Stacks worth less than the postage stay in your bags: %d."]:format(cheap)) or ""))
 	end
-	f:SetHeight(n == 0 and math.max(48, 30 + f.note:GetStringHeight()) or (40 + n * (ROW_H + 2) + PAD))
+	local top = 30 + f.note:GetStringHeight()
+	f:SetHeight(n == 0 and math.max(48, top) or (top + 6 + n * (ROW_H + 2) + PAD))
 	f:ClearAllPoints()
 	if MailFrame then f:SetPoint("TOPLEFT", MailFrame, "TOPRIGHT", 4, 0) else f:SetPoint("CENTER") end
 end
 
 function M:Refresh()
 	if not (self.frame and self.frame:IsShown()) then return end
-	plan = MoA.Rules:Plan()
+	plan, cheap = MoA.Rules:Plan()
 	wipe(order)
 	for key in pairs(plan) do order[#order + 1] = key end
 	table.sort(order)

@@ -8,7 +8,7 @@ Send reagents to your character with the matching profession, and trade goods no
 2. Mark your bank alt: `/moa bank` on that character (or in the settings).
 3. At a mailbox a panel shows, per character, which reagents can go there. Click **Attach**, then **Send**. Every mail is two clicks of yours; nothing is ever sent by itself.
 
-Rules: a reagent goes to the character with the highest skill in a profession that uses it, unless you have that profession yourself. Right-click an item in the panel to keep it from now on. Only your characters on the same realm and faction are offered.
+Rules: a reagent goes to the character with the highest skill in a profession that uses it, unless you have that profession yourself. A stack that sells for less than its postage (30 copper per item) stays in your bags; turn this off in the settings. Right-click an item in the panel to keep it from now on. Only your characters on the same realm and faction are offered.
 
 ## Commands
 
@@ -20,4 +20,4 @@ Rules: a reagent goes to the character with the highest skill in a profession th
 
 # Mail of Azeroth (Nederlands)
 
-Stuur reagents naar je karakter met het passende beroep, en trade goods die niemand nodig heeft naar je bank-alt. Log elk karakter één keer in, duid je bank-alt aan met `/moa bank`, en klik bij de mailbox op **Bijvoegen** en daarna **Versturen**. Niets wordt vanzelf verstuurd.
+Stuur reagents naar je karakter met het passende beroep, en trade goods die niemand nodig heeft naar je bank-alt. Log elk karakter één keer in, duid je bank-alt aan met `/moa bank`, en klik bij de mailbox op **Bijvoegen** en daarna **Versturen**. Niets wordt vanzelf verstuurd. Een stapel die bij de handelaar minder opbrengt dan de verzendkost (30 koper per item) blijft in je tassen; dat zet je uit in de instellingen.
